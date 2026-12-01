@@ -40,25 +40,55 @@ public class Servidor {
 			riStr = new InputStreamReader(iStr);
 			briStr = new BufferedReader(riStr);
 			wr = new OutputStreamWriter (conexion.getOutputStream(), "UTF-8");
+			wr.write("inicio" + "\n");
+			wr.flush();
 			int intentos = 3;
+			int aciertos = 0;
 			String sLinea;
+			boolean contiene = false;
 			while((sLinea = briStr.readLine()) != null) {
+				
+				contiene = false;
 				for(String fruta : listaFruta) {
 					if(sLinea.equalsIgnoreCase(fruta)) {
-						wr.write("Acertaste!" + "\n");
-						wr.flush();
-					}else {
-						wr.write("Fallaste!" + "\n");
-						wr.flush();
-						intentos--;
-						
+						contiene = true;
+						break;
 					}
 				}
 				
+				if(contiene) {
+					wr.write("Acertaste!" + "\n");
+					wr.flush();
+					wr.write("ok" + "\n");
+					wr.flush();
+					intentos--;
+					aciertos++;
+				}else {
+					wr.write("Fallaste!" + "\n");
+					wr.flush();
+					wr.write("ok" + "\n");
+					wr.flush();
+					intentos--;
+					
+					//System.out.println("Intentos: " + intentos);
+				}
+				
+				
+				if(intentos == 1) {
+					wr.write("fin" + "\n");
+					wr.flush();
+					
+					
+				}
+				
 			}
+			wr.write("Despues de 3 intentos has acertado: " + aciertos + "/3" + "\n");
+			wr.flush();
 			
-
-			System.out.println("Cliente desconectado");
+			wr.write("Cliente desconectado" + "\n");
+			wr.flush();
+			//System.out.println("Despues de 3 intentos has acertado: " + aciertos + "/3");
+			//System.out.println("Cliente desconectado");
 			conexion.close();
 			
 		} catch (IOException e) {
