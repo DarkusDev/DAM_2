@@ -136,6 +136,9 @@ lista_b.clear()
 original = [1, 2, 3]
 copia1 = original[:]
 print(copia1)
+copia2 = original.copy()
+referencia = original
+referencia[0] = 10
 # Ejercicio 6: Ordenar strings sin diferenciar mayúsculas y minúsculas.
 # Crea una lista con las siguientes cadenas: ["Manzana", "pera", "BANANA", "naranja"].
 # Ordena la lista sin diferenciar entre mayúsculas y minúsculas.
