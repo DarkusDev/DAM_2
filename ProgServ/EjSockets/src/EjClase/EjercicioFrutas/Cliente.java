@@ -41,16 +41,27 @@ public class Cliente {
 		try {
 			wr = new OutputStreamWriter(cliente.getOutputStream(), "UTF-8");
 			
-			while(true) {
-				if(briStr.readLine().equalsIgnoreCase("fin")) {
-					break;
-				}
-				System.out.println("Introduce la fruta que quieras comprobar: ");
-				String linea = sc.nextLine();
-				wr.write(linea + "\n");
-				wr.flush();
-				
-				System.out.println(briStr.readLine());
+			boolean terminado = false;
+
+			while (!terminado) {
+			    System.out.println("Introduce la fruta que quieras comprobar: ");
+			    String linea = sc.nextLine();
+			    wr.write(linea + "\n");
+			    wr.flush();
+
+			    boolean finTurno = false;
+			    while (!finTurno) {
+			        String respuesta = briStr.readLine();
+
+			        if (respuesta == null || respuesta.equalsIgnoreCase("fin")) {
+			            terminado = true;     // el servidor ha terminado
+			            finTurno = true;
+			        } else if (respuesta.equalsIgnoreCase("ok")) {
+			            finTurno = true;      // turno acabado, pedir otra fruta
+			        } else {
+			            System.out.println(respuesta);
+			        }
+			    }
 			}
 			
 		} catch (UnsupportedEncodingException e) {
