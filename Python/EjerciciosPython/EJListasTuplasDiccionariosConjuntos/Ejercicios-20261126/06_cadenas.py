@@ -171,7 +171,10 @@ print(frase.find("Aladdin")) #-1
 #find() vs index()
 #El método index() realiza la misma función que find(), pero genera un error ValueError si no encuentra la subcadena.
 frase = "Érase una vez una princesa llamada Jasmine."
-frase.index("genio") 
+try:
+    frase.index("genio")
+except ValueError as e:
+    print("Error:", e) #Error: substring not found
 """
 Traceback (most recent call last):
     File "<ipython-input-6-ea78a2857067>", line 1, in <module> 
@@ -265,8 +268,9 @@ print(s.replace("la Mancha","Madrid")) #En un lugar de la Madrid
 #Ejercicio 1
 #Escribir un programa que pregunte el nombre del usuario en la consola y un número entero 
 #e imprima por pantalla en líneas distintas el nombre del usuario tantas veces como el número introducido.
-
-
+nombre = input("¿Cómo te llamas? ")
+n = int(input("Introduce un número entero: "))
+print((nombre + "\n") * n)
 
 
 #Ejercicio 2
@@ -274,44 +278,50 @@ print(s.replace("la Mancha","Madrid")) #En un lugar de la Madrid
 #muestre por pantalla el nombre completo del usuario tres veces, una con todas las letras minúsculas, 
 #otra con todas las letras mayúsculas y otra solo con la primera letra del nombre y de los apellidos en mayúscula. 
 #El usuario puede introducir su nombre combinando mayúsculas y minúsculas como quiera.
-
-
+nombre_completo = input("¿Cuál es tu nombre completo? ")
+print(nombre_completo.lower())
+print(nombre_completo.upper())
+print(nombre_completo.title())
 
 
 #Ejercicio 3
 #Escribir un programa que pregunte el nombre del usuario en la consola y después de que el usuario 
 #lo introduzca muestre por pantalla <NOMBRE> tiene <n> letras, donde <NOMBRE> es el nombre de usuario 
 #en mayúsculas y <n> es el número de letras que tienen el nombre.
-
-
+nombre = input("¿Cómo te llamas? ")
+print(f"{nombre.upper()} tiene {len(nombre)} letras")
 
 
 #Ejercicio 4
 #Escribir un programa que pida al usuario que introduzca una frase en la consola y 
 #muestre por pantalla la frase invertida.
-
-
+frase = input("Introduce una frase: ")
+print(frase[::-1])
 
 
 #Ejercicio 5
 #Escribir un programa que pida al usuario que introduzca una frase en la consola y una vocal, 
 #y después muestre por pantalla la misma frase pero con la vocal introducida en mayúscula.
-
-
+frase = input("Introduce una frase: ")
+vocal = input("Introduce una vocal: ")
+print(frase.replace(vocal.lower(), vocal.upper()))
 
 
 #Ejercicio 6
 #Escribir un programa que pregunte el correo electrónico del usuario en la consola y muestre por pantalla 
 #otro correo electrónico con el mismo nombre (la parte delante de la arroba @) pero con dominio avellaneda.es.
-
-
+correo = input("Introduce tu correo electrónico: ")
+usuario = correo.split("@")[0]
+print(usuario + "@avellaneda.es")
 
 
 #Ejercicio 7
 #Escribir un programa que pregunte por consola el precio de un producto en euros con dos decimales y 
 #muestre por pantalla el número de euros y el número de céntimos del precio introducido.
-
-
+precio = input("Introduce el precio del producto (ej: 12.50): ")
+precio = precio.replace(",", ".") # Por si el usuario escribe coma decimal
+euros, centimos = precio.split(".")
+print(f"{euros} euros y {centimos} céntimos")
 
 
 #Ejercicio 8
@@ -319,13 +329,22 @@ print(s.replace("la Mancha","Madrid")) #En un lugar de la Madrid
 #Si son iguales, mostrará un mensaje con el número total de caracteres de la cadena distintos a dicho carácter. 
 #En caso contrario, mostrará un mensaje con el número total de caracteres de la cadena iguales al carácter inicial 
 #y al carácter final (sin incluirlos).
-
-
+cadena = input("Introduce una cadena: ")
+primero = cadena[0]
+ultimo = cadena[-1]
+if primero == ultimo:
+    distintos = len(cadena) - cadena.count(primero)
+    print(f"El primer y el último carácter son iguales ('{primero}'). Hay {distintos} caracteres distintos a él.")
+else:
+    interior = cadena[1:-1] # La cadena sin el primer y el último carácter
+    iguales = interior.count(primero) + interior.count(ultimo)
+    print(f"Son distintos. Hay {iguales} caracteres iguales a '{primero}' o a '{ultimo}' (sin contar los extremos).")
 
 
 #Ejercicio 9
 #Utiliza los métodos split() y join() para sustituir el nombre de la cadena "Mi nombre es minombre" (pon tu nombre)
-
-
-
-
+s = "Mi nombre es minombre"
+palabras = s.split()      # ['Mi', 'nombre', 'es', 'minombre']
+palabras[-1] = "Pepe"     # Cambia "Pepe" por tu nombre
+s = " ".join(palabras)
+print(s) #Mi nombre es Pepe
