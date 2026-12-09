@@ -62,7 +62,7 @@ class Adaptador extends BaseAdapter{
         ImageButton imgbEditarItem=(ImageButton) convertView.findViewById(R.id.imgbEditarItem);
         ImageButton imgbBorrarItem=(ImageButton) convertView.findViewById(R.id.imgbBorrarItem);
 
-        tvEditarArticulo.setText(miArrayList.get(position));
+        tvArticuloItem.setText(miArrayList.get(position));
 
         imgbEditarItem.setOnClickListener(new View.OnClickListener() {
             @Override

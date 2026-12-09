@@ -1,9 +1,12 @@
 package com.example.sharedpreferenceslistacompra;
 
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -19,6 +22,8 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
 
     private EditText etArticulo;
+    private Button btnAnnadir;
+    private Button btnFinalizar;
     private static ListView lvArticulos;
 
     private static ArrayList<String> listaCompra;
@@ -37,10 +42,34 @@ public class MainActivity extends AppCompatActivity {
 
         etArticulo=(EditText)findViewById(R.id.etArticulo);
         lvArticulos=(ListView) findViewById(R.id.lvArticulos);
-
+        btnAnnadir = findViewById(R.id.bAnnadir);
+        btnFinalizar = findViewById(R.id.bFinalizar);
         listaCompra=new ArrayList<String>();
         adaptador=new Adaptador(getApplicationContext(), listaCompra);
         recuperar();
+
+        btnAnnadir.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(!etArticulo.getText().toString().equals("")){
+                    String articulo = etArticulo.getText().toString();
+                    listaCompra.add(articulo);
+                    Toast.makeText(getApplicationContext(), "Articulo añadido", Toast.LENGTH_LONG).show();
+                    dibujar();
+                }
+                else{
+                    Toast.makeText(getApplicationContext(), "Debes introducir un articulo", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+
+        btnFinalizar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                grabar();
+                finish();
+            }
+        });
 
     }
 
@@ -52,8 +81,8 @@ public class MainActivity extends AppCompatActivity {
             etArticulo.setText("");
             dibujar();
         }
-        else
-            Toast.makeText(this, "Debe introducir un artículo", Toast.LENGTH_LONG).show();
+
+
     }
 
     public void finalizar(View v){
@@ -93,6 +122,38 @@ public class MainActivity extends AppCompatActivity {
     public static void eliminar(int i) {
         listaCompra.remove(i);
         dibujar();
+
+        new AlertDialog.Builder(lvArticulos.getContext())
+                .setIcon(R.drawable.eliminar30)
+                .setTitle("Eliminar dato")
+                .setPositiveButton("Ok", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        listaCompra.remove(i);
+                        dibujar();
+                        Toast.makeText(lvArticulos.getContext(),"Dato eliminado", Toast.LENGTH_LONG).show();
+                    }
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+    public static void actualizar(int i){
+        EditText edt = new EditText(lvArticulos.getContext());
+        edt.setText(listaCompra.get(i));
+
+        new AlertDialog.Builder(edt.getContext())
+                .setIcon(R.drawable.editar30)
+                .setTitle("Actualizar dato")
+                .setView(edt)
+                .setPositiveButton("Ok", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        listaCompra.set(i, edt.getText().toString());
+                        dibujar();
+                    }
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
     }
 }
 
