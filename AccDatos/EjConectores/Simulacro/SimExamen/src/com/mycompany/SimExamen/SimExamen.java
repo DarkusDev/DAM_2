@@ -161,7 +161,7 @@ public class SimExamen {
 
         
     }
-    /*
+    /* 
     public static void Caso5(){
         Integer idCarrera = leerEntero("id de la carrera: ", false);
         String nomCarrera = leerString("Nombre de la carrera: ", false);
@@ -175,7 +175,7 @@ public class SimExamen {
                 try (PreparedStatement ps = conexion.prepareStatement(sqlDep)) {
                     ps.setInt(1, idCarrera);
                     ps.setString(2, nomCarrera);
-                    
+                    ps.setDate(3, fechaCarrera);
                     ps.executeUpdate();
                     System.out.printf("Departamento %d (%s) insertado.%n", deptNo, dnombre);
                 }
