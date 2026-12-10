@@ -1,0 +1,1 @@
+Copia aqui el driver mysql-connector-java-8.0.25.jar (o el mysql-connector-j que uséis en clase)
