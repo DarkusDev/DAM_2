@@ -32,6 +32,7 @@ public class EjTareaClase {
                 LocalDate fecha = rs.getDate("hiredate").toLocalDate();
                 int dept = rs.getInt("deptno");
                 double sal = rs.getDouble("sal");
+                Date fechaaa = new Date(1992,2,3);
                 
                 double multi = 0;
                 
@@ -50,6 +51,7 @@ public class EjTareaClase {
                 System.out.println("Al empleado: " + rs.getString("ename") + " se le ha cambiado el sueldo de: " + sal + " a " + Math.round(sal * multi));
                 rs.updateDouble("sal", Math.round(sal * multi) );
                 rs.updateRow();
+                rs.insert
                 
             }
             
