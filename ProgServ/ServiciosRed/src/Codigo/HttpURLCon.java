@@ -1,4 +1,5 @@
-	import java.io.BufferedReader;
+package Codigo;	
+import java.io.BufferedReader;
 	import java.io.IOException;
 	import java.io.InputStreamReader;
 	import java.io.OutputStream;
@@ -12,7 +13,7 @@
 		private static final String GET_URL = "http://localhost:80/dam2.html";
 		private static final String POST_URL = "http://localhost:80/dam2.html";
 		private static final String POST_PARAMS = "Usuario=Dam2";
-		public static void main(String[] args) throws IOException {
+		public static void main(String[] args) throws IOException {	
 			sendGET();
 			System.out.println("GET DONE");
 			sendPOST();
